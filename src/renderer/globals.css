@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 亮色（宣纸） */
+    --color-bg: #FDFBF7;
+    --color-fg: #2B2B26;
+    --color-muted: #F8F5EF;
+    --color-muted-fg: #7A6F5E;
+    --color-accent: #C47E3A;
+    --color-accent-2: #D58E48;
+    --color-accent-red: #C23B22;
+    --color-border: #E2DCD2;
+    --color-card: #FFFFFF;
+    --color-ring: #C47E3A;
+
+    /* 暗色 token 初始同为亮色（html.dark 覆盖） */
+    --color-dark-bg: #1C1C18;
+    --color-dark-fg: #D4D3C9;
+    --color-dark-muted: #2A2A25;
+    --color-dark-muted-fg: #9E9B8C;
+    --color-dark-card: #252520;
+    --color-dark-border: #3E3E38;
+    --color-dark-accent: #D58E48;
+    --color-dark-accent-red: #D45B45;
+    --color-dark-ring: #D58E48;
+
+    /* 字体 */
+    --font-serif: 'Noto Serif SC', 'Source Han Serif SC', ui-serif, serif;
+    --font-display: 'Libre Baskerville', 'Baskerville', ui-serif, serif;
+  }
+
+  html.dark {
+    --color-bg: #1C1C18;
+    --color-fg: #D4D3C9;
+    --color-muted: #2A2A25;
+    --color-muted-fg: #9E9B8C;
+    --color-accent: #D58E48;
+    --color-accent-2: #C47E3A;
+    --color-accent-red: #D45B45;
+    --color-border: #3E3E38;
+    --color-card: #252520;
+    --color-ring: #D58E48;
+  }
+
+  /* 字体声明 — 本地 app-font:// protocol + local() 回退 */
+  @font-face {
+    font-family: 'Noto Serif SC';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Noto Serif SC'),
+         url('app-font://noto-serif-sc-400.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Libre Baskerville';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Libre Baskerville'),
+         url('app-font://libre-baskerville-400.woff2') format('woff2');
+  }
+
+  /* 全局 base 样式 */
+  body {
+    @apply bg-background text-foreground font-serif text-body;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  /* prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* 宣纸纹理叠加 */
+  .bg-cloud-texture {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 8px,
+      var(--color-border) 8px,
+      var(--color-border) 9px
+    );
+  }
+}
